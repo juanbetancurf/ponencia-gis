@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIS en Sanidad Agrícola — Sioma</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="progress-bar"></div>
+
+<!-- HEADER -->
+<header id="main-header">
+  <a href="#hero" class="header-logo">
+    <img src="Logos_Sioma/Logo_rojo.png" alt="Sioma" />
+  </a>
+  <nav id="main-nav">
+    <a href="#why-gis">¿Por qué GIS?</a>
+    <a href="#data-flow">Del dato a la decisión</a>
+    <a href="#use-cases">Casos de uso</a>
+    <a href="#layers">Capas</a>
+    <a href="#interpolations">Interpolaciones</a>
+    <a href="#monitoring">Monitoreo</a>
+    <a href="#ai-mcp">IA + MCP</a>
+    <a href="#benefits">Beneficios</a>
+    <a href="#recommendations">Recomendaciones</a>
+    <a href="#closing" class="nav-cta">Cierre</a>
+  </nav>
+  <div class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#why-gis">¿Por qué GIS?</a>
+  <a href="#data-flow">Del dato a la decisión</a>
+  <a href="#use-cases">Casos de uso</a>
+  <a href="#layers">Capas y datos</a>
+  <a href="#interpolations">Interpolaciones</a>
+  <a href="#monitoring">Monitoreo</a>
+  <a href="#ai-mcp">IA + MCP</a>
+  <a href="#benefits">Beneficios</a>
+  <a href="#recommendations">Recomendaciones</a>
+  <a href="#closing">Cierre</a>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     1. HERO
+══════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-logo">
+      <img src="Logos_Sioma/Logo_rojo.png" alt="Sioma" />
+    </div>
+    <div class="hero-badge">Sistemas de Información Geográfica · Agricultura de Precisión</div>
+    <h1 class="hero-title">
+      GIS aplicado a la<br><em>Sanidad Agrícola</em>
+    </h1>
+    <p class="hero-subtitle">
+      En sanidad de cultivos, los problemas tienen ubicación, patrones y comportamiento espacial.<br>
+      Sioma convierte datos geográficos en decisiones sanitarias más rápidas, más precisas y más rentables.
+    </p>
+    <div class="hero-actions">
+      <a href="#why-gis" class="btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        Explorar presentación
+      </a>
+      <a href="#use-cases" class="btn-secondary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Ver casos de uso
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-number">2</div>
+        <div class="hero-stat-label">Cultivos principales</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">10+</div>
+        <div class="hero-stat-label">Casos de uso GIS</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">30'</div>
+        <div class="hero-stat-label">Presentación ejecutiva</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">IA</div>
+        <div class="hero-stat-label">Integración MCP + GIS</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Desplazarse</span>
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     2. ¿POR QUÉ GIS?
+══════════════════════════════════════════════ -->
+<section id="why-gis">
+  <div class="container">
+    <p class="section-label">El problema</p>
+    <h2 class="section-title">¿Por qué GIS en sanidad de cultivos?</h2>
+    <p class="section-desc">Los problemas fitosanitarios no se distribuyen de forma uniforme en el campo. Decidir sin geografía lleva a intervenciones costosas, tardías e ineficientes.</p>
+    <div class="why-grid">
+
+      <div class="why-card" data-reveal>
+        <div class="why-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>La sanidad cambia en el espacio</h3>
+        <p>La incidencia de plagas y enfermedades varía por lote, microclima, historial y acceso. El mapa revela lo que el informe promedia y oculta.</p>
+      </div>
+
+      <div class="why-card" data-reveal>
+        <div class="why-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <h3>Los focos no son aleatorios</h3>
+        <p>Hay patrones espaciales: zonas de alta presión, gradientes de expansión, corredores de dispersión. GIS los hace visibles y predecibles.</p>
+      </div>
+
+      <div class="why-card" data-reveal>
+        <div class="why-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>La intervención sin mapa es costosa</h3>
+        <p>Tratar uniformemente lo que ocurre de forma diferenciada desperdicia insumos, mano de obra y tiempo. GIS prioriza dónde actuar primero.</p>
+      </div>
+
+      <div class="why-card" data-reveal>
+        <div class="why-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>El seguimiento exige trazabilidad espacial</h3>
+        <p>Saber si un foco se expandió, se contuvo o reapareció requiere historial georreferenciado. GIS construye esa memoria del campo.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     3. DE DATO A DECISIÓN
+══════════════════════════════════════════════ -->
+<section id="data-flow">
+  <div class="container">
+    <p class="section-label">Flujo de trabajo</p>
+    <h2 class="section-title">De dato a decisión</h2>
+    <p class="section-desc">El valor del GIS no está en el mapa: está en el proceso que transforma una observación de campo en una acción precisa y trazable.</p>
+    <div class="timeline">
+
+      <div class="timeline-step" data-reveal>
+        <div class="timeline-dot">01</div>
+        <h4>Captura</h4>
+        <p>Registro georreferenciado en campo con app móvil o GPS</p>
+      </div>
+
+      <div class="timeline-step" data-reveal>
+        <div class="timeline-dot">02</div>
+        <h4>Georreferenciación</h4>
+        <p>Asociación del dato sanitario a coordenadas y lote específico</p>
+      </div>
+
+      <div class="timeline-step" data-reveal>
+        <div class="timeline-dot">03</div>
+        <h4>Validación</h4>
+        <p>Control de calidad: duplicados, outliers y consistencia espacial</p>
+      </div>
+
+      <div class="timeline-step" data-reveal>
+        <div class="timeline-dot">04</div>
+        <h4>Análisis</h4>
+        <p>Interpolación, clustering, correlación con variables ambientales</p>
+      </div>
+
+      <div class="timeline-step" data-reveal>
+        <div class="timeline-dot">05</div>
+        <h4>Priorización</h4>
+        <p>Ranking de zonas críticas por severidad, extensión y riesgo</p>
+      </div>
+
+      <div class="timeline-step" data-reveal>
+        <div class="timeline-dot">06</div>
+        <h4>Acción</h4>
+        <p>Asignación de cuadrillas, rutas e insumos con base en mapa</p>
+      </div>
+
+      <div class="timeline-step" data-reveal>
+        <div class="timeline-dot">07</div>
+        <h4>Seguimiento</h4>
+        <p>Medición de impacto, evolución del foco y cierre del ciclo</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     4. CASOS DE USO
+══════════════════════════════════════════════ -->
+<section id="use-cases">
+  <div class="container">
+    <p class="section-label">Aplicaciones prácticas</p>
+    <h2 class="section-title">Casos de uso en sanidad</h2>
+    <p class="section-desc">GIS aplicado a la realidad operativa de palma y banano. Cada caso conecta un problema de campo con una solución espacial concreta.</p>
+
+    <div class="tabs-nav">
+      <button class="tab-btn active" data-tab="palma">🌴 Palma de aceite</button>
+      <button class="tab-btn" data-tab="banano">🍌 Banano</button>
+      <button class="tab-btn" data-tab="transversal">⚡ Transversal</button>
+    </div>
+
+    <!-- PALMA -->
+    <div class="tab-content active" id="tab-palma">
+      <div class="cases-grid">
+
+        <div class="case-card" data-reveal>
+          <img src="Imagenes_recurso/Sanidad_Palma_Planta.png" alt="Sanidad por planta - Palma" class="case-img" data-lightbox />
+          <div class="case-body">
+            <span class="case-tag">Sanidad individual</span>
+            <h3>Registro de sanidad por planta</h3>
+            <p>Visualización espacial del estado sanitario planta por planta en el lote de palma. Permite identificar patrones de distribución y zonas de alta presión de enfermedades radiculares y foliares.</p>
+          </div>
+        </div>
+
+        <div class="case-card" data-reveal>
+          <img src="Imagenes_recurso/Plagas_Palma.png" alt="Plagas en Palma" class="case-img" data-lightbox />
+          <div class="case-body">
+            <span class="case-tag">Presión de plagas</span>
+            <h3>Distribución espacial de plagas</h3>
+            <p>Mapeo de la incidencia y severidad de insectos plaga en palma. La capa GIS permite correlacionar focos con topografía, acceso hídrico y densidad de siembra para priorizar intervenciones.</p>
+          </div>
+        </div>
+
+        <div class="case-card" data-reveal>
+          <img src="Imagenes_recurso/Polinización_palma_por_planta.png" alt="Polinización palma" class="case-img" data-lightbox />
+          <div class="case-body">
+            <span class="case-tag">Productividad y sanidad</span>
+            <h3>Polinización por planta</h3>
+            <p>El mapa de eficiencia de polinización por planta revela correlaciones entre sanidad floral, éxito de cuaje y productividad. Una capa clave para conectar sanidad con resultado económico.</p>
+          </div>
+        </div>
+
+        <div class="case-card" data-reveal>
+          <img src="Imagenes_recurso/Mapa_producvidad_lote_Palma_tonrff.png" alt="Productividad palma" class="case-img" data-lightbox />
+          <div class="case-body">
+            <span class="case-tag">Productividad espacial</span>
+            <h3>Mapa de productividad por lote</h3>
+            <p>Visualización de toneladas de RFF por lote. La superposición con capas de sanidad permite diagnosticar qué problemas fitosanitarios están impactando el rendimiento en qué zonas específicas.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BANANO -->
+    <div class="tab-content" id="tab-banano">
+      <div class="cases-grid">
+
+        <div class="case-card" data-reveal>
+          <img src="Imagenes_recurso/Sanidad_moko_banano.png" alt="Moko en Banano" class="case-img" data-lightbox />
+          <div class="case-body">
+            <span class="case-tag">Enfermedad cuarentenaria</span>
+            <h3>Focos de Moko en banano</h3>
+            <p>El Moko (Ralstonia solanacearum) es una de las amenazas más críticas en banano. GIS permite mapear focos activos, delimitar zonas de contención y trazar la expansión histórica para impedir su propagación.</p>
+          </div>
+        </div>
+
+        <div class="case-card" data-reveal>
+          <img src="Imagenes_recurso/Productivid_lote_banano.png" alt="Productividad banano" class="case-img" data-lightbox />
+          <div class="case-body">
+            <span class="case-tag">Gestión productiva</span>
+            <h3>Productividad espacial por lote</h3>
+            <p>El mapa de productividad por lote en banano es el punto de partida para cruzar rendimiento con variables sanitarias. Detecta zonas de bajo desempeño que pueden tener origen fitosanitario.</p>
+          </div>
+        </div>
+
+        <div class="case-card" data-reveal>
+          <img src="Imagenes_recurso/Magas_muestreo_Variables_Banano.png" alt="Variables banano" class="case-img" data-lightbox />
+          <div class="case-body">
+            <span class="case-tag">Muestreo y monitoreo</span>
+            <h3>Mapa de variables de muestreo</h3>
+            <p>Visualización de los puntos de muestreo y las variables sanitarias registradas en campo. Permite evaluar la cobertura del monitoreo, detectar vacíos y optimizar la frecuencia de inspección.</p>
+          </div>
+        </div>
+
+        <div class="case-card" data-reveal>
+          <img src="Imagenes_recurso/Variable_analisis espacial_banano.png" alt="Análisis espacial banano" class="case-img" data-lightbox />
+          <div class="case-body">
+            <span class="case-tag">Análisis espacial</span>
+            <h3>Variables de análisis espacial</h3>
+            <p>Integración de múltiples variables (humedad, temperatura, historial de plagas, densidad) en un análisis espacial multivariado. La base para modelos predictivos de riesgo sanitario.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TRANSVERSAL -->
+    <div class="tab-content" id="tab-transversal">
+      <div class="cases-grid">
+
+        <div class="case-card" data-reveal>
+          <div style="background:linear-gradient(135deg,#1a0a0a,#3d1515);height:200px;display:flex;align-items:center;justify-content:center;font-size:3rem;">🗺️</div>
+          <div class="case-body">
+            <span class="case-tag">Zonificación</span>
+            <h3>Mapa de riesgo sanitario</h3>
+            <p>Cruce de historial sanitario, variables ambientales y presión histórica de plagas para generar un mapa de riesgo que orienta dónde concentrar el monitoreo preventivo.</p>
+          </div>
+        </div>
+
+        <div class="case-card" data-reveal>
+          <div style="background:linear-gradient(135deg,#0a1a0a,#153d15);height:200px;display:flex;align-items:center;justify-content:center;font-size:3rem;">📍</div>
+          <div class="case-body">
+            <span class="case-tag">Operaciones</span>
+            <h3>Cobertura de monitoreo</h3>
+            <p>Visualización de qué zonas han sido inspeccionadas, con qué frecuencia y por qué cuadrilla. Detecta vacíos de cobertura y áreas sin historial reciente.</p>
+          </div>
+        </div>
+
+        <div class="case-card" data-reveal>
+          <div style="background:linear-gradient(135deg,#0a0a1a,#15153d);height:200px;display:flex;align-items:center;justify-content:center;font-size:3rem;">⚠️</div>
+          <div class="case-body">
+            <span class="case-tag">Alertas tempranas</span>
+            <h3>Alertas geográficas</h3>
+            <p>Sistema de alertas basado en umbrales espaciales: si la incidencia en una zona supera el límite de acción, se genera una alerta geolocalizadaque dispara el protocolo de respuesta.</p>
+          </div>
+        </div>
+
+        <div class="case-card" data-reveal>
+          <div style="background:linear-gradient(135deg,#1a1a0a,#3d3515);height:200px;display:flex;align-items:center;justify-content:center;font-size:3rem;">📊</div>
+          <div class="case-body">
+            <span class="case-tag">Toma de decisiones</span>
+            <h3>Panel de decisión territorial</h3>
+            <p>Tablero integrado que combina mapas, KPIs y tendencias temporales para que gerentes y técnicos tomen decisiones sanitarias respaldadas en evidencia espacial actualizada.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     5. CAPAS Y DATOS
+══════════════════════════════════════════════ -->
+<section id="layers">
+  <div class="container">
+    <div class="layers-layout">
+      <div>
+        <p class="section-label">Infraestructura GIS</p>
+        <h2 class="section-title">Las capas que alimentan el análisis</h2>
+        <p class="section-desc">Cada decisión espacial depende de la calidad y completitud de las capas disponibles. Estas son las capas base para la sanidad agrícola.</p>
+        <div class="layers-grid">
+
+          <div class="layer-item" data-reveal>
+            <div class="layer-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            </div>
+            <div>
+              <h4>Lotes y parcelas</h4>
+              <p>Polígonos con límites, identificadores y atributos productivos</p>
+            </div>
+          </div>
+
+          <div class="layer-item" data-reveal>
+            <div class="layer-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            </div>
+            <div>
+              <h4>Caminos y accesos</h4>
+              <p>Red vial interna para planificar rutas de inspección</p>
+            </div>
+          </div>
+
+          <div class="layer-item" data-reveal>
+            <div class="layer-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </div>
+            <div>
+              <h4>Puntos de monitoreo</h4>
+              <p>Sitios de muestreo, trampas y estaciones de observación</p>
+            </div>
+          </div>
+
+          <div class="layer-item" data-reveal>
+            <div class="layer-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h4>Polígonos de focos</h4>
+              <p>Áreas activas de enfermedad o plaga, con fecha y severidad</p>
+            </div>
+          </div>
+
+          <div class="layer-item" data-reveal>
+            <div class="layer-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <div>
+              <h4>Imágenes satelitales / dron</h4>
+              <p>Ortofotografías e índices NDVI para detección remota</p>
+            </div>
+          </div>
+
+          <div class="layer-item" data-reveal>
+            <div class="layer-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z"/></svg>
+            </div>
+            <div>
+              <h4>Variables climáticas</h4>
+              <p>Precipitación, temperatura y humedad como factores de riesgo</p>
+            </div>
+          </div>
+
+          <div class="layer-item" data-reveal>
+            <div class="layer-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div>
+              <h4>Historial de inspecciones</h4>
+              <p>Registro temporal de recorridos, hallazgos e intervenciones</p>
+            </div>
+          </div>
+
+          <div class="layer-item" data-reveal>
+            <div class="layer-icon">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg>
+            </div>
+            <div>
+              <h4>Insumos y aplicaciones</h4>
+              <p>Registro de dónde, cuándo y qué se aplicó en campo</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="layers-visual">
+        <img src="Imagenes_recurso/Magas_muestreo_Variables_Banano.png" alt="Mapa de variables de muestreo" data-lightbox />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     6. INTERPOLACIONES
+══════════════════════════════════════════════ -->
+<section id="interpolations">
+  <div class="container">
+    <p class="section-label">Análisis espacial avanzado</p>
+    <h2 class="section-title">Interpolaciones y superficies continuas</h2>
+    <p class="section-desc">Los puntos de monitoreo son discretos, pero la realidad del campo es continua. Las interpolaciones transforman observaciones puntuales en superficies de riesgo que cubren todo el territorio.</p>
+
+    <div class="interp-layout">
+      <div>
+        <div class="interp-methods">
+
+          <div class="interp-method" data-reveal>
+            <h4>IDW — Distancia Inversa Ponderada</h4>
+            <p>Asigna mayor peso a los puntos cercanos al calcular el valor de cualquier ubicación. Ideal para variables sanitarias con alta dependencia espacial local como la densidad de focos.</p>
+          </div>
+
+          <div class="interp-method" data-reveal>
+            <h4>Kriging — Interpolación Geoestadística</h4>
+            <p>Método estadístico que modela la autocorrelación espacial de los datos. Produce el estimador óptimo no sesgado y permite cuantificar la incertidumbre del mapa generado.</p>
+          </div>
+
+          <div class="interp-method" data-reveal>
+            <h4>Mapas de calor (Kernel Density)</h4>
+            <p>Representa la concentración de eventos o registros sanitarios en el espacio. Visualiza focos de alta presión, patrones de contagio y gradientes de riesgo de forma intuitiva.</p>
+          </div>
+
+          <div class="interp-method" data-reveal>
+            <h4>Superficies de gradiente de riesgo</h4>
+            <p>Combinación de múltiples capas interpoladas (incidencia, severidad, condiciones ambientales) para crear una superficie compuesta que prioriza zonas de intervención urgente.</p>
+          </div>
+
+        </div>
+      </div>
+      <div class="interp-images">
+        <img src="Imagenes_recurso/geostadistica_banano.png" alt="Geoestadística banano" data-lightbox />
+        <img src="Imagenes_recurso/Sanidad_Palma_Planta_paneo.png" alt="Panorama sanidad palma" data-lightbox />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     7. MONITOREO OPERACIONAL
+══════════════════════════════════════════════ -->
+<section id="monitoring">
+  <div class="container">
+    <div class="monitor-layout">
+      <div>
+        <p class="section-label">Gestión operativa</p>
+        <h2 class="section-title">Monitoreo operacional con GIS</h2>
+        <p class="section-desc">GIS organiza quién va a dónde, con qué frecuencia y qué debe registrar. El resultado es un sistema de monitoreo trazable, medible y optimizable.</p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card" data-reveal>
+            <div class="kpi-number" data-counter="94">0</div>
+            <div class="kpi-unit">%</div>
+            <div class="kpi-label">Cobertura de monitoreo</div>
+          </div>
+          <div class="kpi-card" data-reveal>
+            <div class="kpi-number" data-counter="3">0</div>
+            <div class="kpi-unit">días</div>
+            <div class="kpi-label">Tiempo medio de respuesta</div>
+          </div>
+          <div class="kpi-card" data-reveal>
+            <div class="kpi-number" data-counter="12">0</div>
+            <div class="kpi-unit">focos</div>
+            <div class="kpi-label">Focos activos identificados</div>
+          </div>
+          <div class="kpi-card" data-reveal>
+            <div class="kpi-number" data-counter="87">0</div>
+            <div class="kpi-unit">%</div>
+            <div class="kpi-label">Intervenciones priorizadas</div>
+          </div>
+        </div>
+
+        <p style="font-size:0.83rem;color:var(--gray-mid);line-height:1.7;">Los indicadores de monitoreo son el tablero de control operativo del gestor sanitario. GIS los convierte de datos dispersos en métricas con referencia espacial, historial y tendencia.</p>
+      </div>
+
+      <div class="monitor-image">
+        <img src="Imagenes_recurso/Sanidad_Palma_Planta_histotial_planta.png" alt="Historial sanitario por planta" data-lightbox />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     8. IA + MCP
+══════════════════════════════════════════════ -->
+<section id="ai-mcp">
+  <div class="ai-grid-bg"></div>
+  <div class="container">
+    <div class="ai-layout">
+      <div>
+        <p class="section-label" style="color:#9d80ff;">El siguiente paso</p>
+        <h2 class="section-title">IA + MCP: Analítica Espacial Asistida por IA</h2>
+        <p class="section-desc">Ahora cualquier persona puede hablar con sus datos geográficos. La IA conectada al software GIS elimina la barrera técnica y democratiza el análisis espacial.</p>
+
+        <div class="mcp-flow">
+
+          <div class="mcp-step" data-reveal>
+            <div class="mcp-step-icon user">👤</div>
+            <div class="mcp-step-text">
+              <h4>Usuario (agrónomo, gerente, operador)</h4>
+              <p>Formula una pregunta en lenguaje natural</p>
+            </div>
+          </div>
+
+          <div class="mcp-step" data-reveal>
+            <div class="mcp-step-icon ai">🤖</div>
+            <div class="mcp-step-text">
+              <h4>Modelo de IA (Claude, GPT, Gemini...)</h4>
+              <p>Interpreta la consulta y la traduce a instrucciones GIS</p>
+            </div>
+          </div>
+
+          <div class="mcp-step" data-reveal>
+            <div class="mcp-step-icon mcp">⚡</div>
+            <div class="mcp-step-text">
+              <h4>MCP — Model Context Protocol</h4>
+              <p>Protocolo que conecta la IA directamente con el software GIS</p>
+            </div>
+          </div>
+
+          <div class="mcp-step" data-reveal>
+            <div class="mcp-step-icon gis">🗺️</div>
+            <div class="mcp-step-text">
+              <h4>QGIS / ArcGIS / Software GIS</h4>
+              <p>Ejecuta el análisis espacial, genera capas y mapas</p>
+            </div>
+          </div>
+
+          <div class="mcp-step" data-reveal>
+            <div class="mcp-step-icon result">✅</div>
+            <div class="mcp-step-text">
+              <h4>Resultado accionable</h4>
+              <p>Mapa, reporte o recomendación spatial lista para decidir</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="ai-tools-badges">
+          <span class="ai-badge qgis">🟢 QGIS MCP</span>
+          <span class="ai-badge claude">🔴 Claude AI</span>
+          <span class="ai-badge mcp-badge">⚡ MCP Protocol</span>
+          <span class="ai-badge arcgis">🟡 ArcGIS</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="ai-cards">
+
+          <div class="ai-card" data-reveal>
+            <div class="ai-card-header">
+              <div class="ai-card-icon">🌍</div>
+              <h3>Democratización del análisis GIS</h3>
+            </div>
+            <p>Un técnico de campo sin conocimiento profundo de SIG puede ahora preguntar: <em>"¿Cuáles son los tres lotes con mayor incidencia de Moko este mes?"</em> y obtener un mapa de respuesta en segundos.</p>
+          </div>
+
+          <div class="ai-card" data-reveal>
+            <div class="ai-card-header">
+              <div class="ai-card-icon">⚡</div>
+              <h3>Velocidad de análisis multiplicada</h3>
+            </div>
+            <p>Lo que antes requería horas de procesamiento manual en QGIS —configurar capas, ajustar parámetros, generar salidas— ahora se ejecuta a través de una instrucción en lenguaje natural.</p>
+          </div>
+
+          <div class="ai-card" data-reveal>
+            <div class="ai-card-header">
+              <div class="ai-card-icon">🎯</div>
+              <h3>Preguntas que generan acción</h3>
+            </div>
+            <p>La IA no solo muestra el mapa: interpreta el resultado, contextualiza el hallazgo y sugiere el siguiente paso operativo. Del dato al consejo en un solo flujo.</p>
+          </div>
+
+        </div>
+
+        <div class="ai-query-examples">
+          <h4>Ejemplos de consultas al sistema</h4>
+          <div class="query-item">¿Qué lotes tienen mayor presión sanitaria este mes?</div>
+          <div class="query-item">Genera un mapa de calor de focos activos de Moko en banano</div>
+          <div class="query-item">Prioriza las zonas para inspección esta semana</div>
+          <div class="query-item">¿Cómo evolucionó la plaga en los últimos 30 días?</div>
+          <div class="query-item">¿Hay correlación entre lluvia acumulada y nuevos focos?</div>
+        </div>
+
+        <div class="ai-image-side" style="margin-top:1.5rem;">
+          <img src="Imagenes_recurso/Variable_analisis espacial_banano.png" alt="Análisis espacial con IA" data-lightbox />
+          <div class="ai-image-caption">
+            <strong style="color:rgba(255,255,255,0.8);">MCP + QGIS en acción:</strong> El servidor MCP de QGIS permite a Claude Code controlar QGIS directamente desde lenguaje natural — cargar capas, ejecutar algoritmos de análisis espacial, generar mapas temáticos y exportar resultados, todo sin abrir la interfaz del software.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     9. BENEFICIOS
+══════════════════════════════════════════════ -->
+<section id="benefits">
+  <div class="container">
+    <div class="text-center" style="margin-bottom:1rem;">
+      <p class="section-label">Retorno sobre la inversión</p>
+      <h2 class="section-title">Beneficios para Sioma y sus clientes</h2>
+      <p class="section-desc">GIS no es un gasto tecnológico. Es infraestructura de decisión que reduce pérdidas, acelera respuestas y aumenta el control sobre la sanidad del cultivo.</p>
+    </div>
+    <div class="benefits-grid">
+
+      <div class="benefit-card" data-reveal>
+        <div class="benefit-icon">⚡</div>
+        <div class="benefit-metric" data-counter="60">0</div>
+        <div style="font-size:0.85rem;color:var(--gray-mid);">% más rápido</div>
+        <h3>Tiempo de respuesta</h3>
+        <p>Detección y priorización automática de focos reduce el tiempo entre hallazgo y acción en campo.</p>
+      </div>
+
+      <div class="benefit-card" data-reveal>
+        <div class="benefit-icon">🎯</div>
+        <div class="benefit-metric" data-counter="40">0</div>
+        <div style="font-size:0.85rem;color:var(--gray-mid);">% menos gasto</div>
+        <h3>Eficiencia en insumos</h3>
+        <p>Aplicación focalizada en zonas de alta presión evita el tratamiento uniforme que desperdicia recursos.</p>
+      </div>
+
+      <div class="benefit-card" data-reveal>
+        <div class="benefit-icon">📊</div>
+        <div class="benefit-metric" data-counter="100">0</div>
+        <div style="font-size:0.85rem;color:var(--gray-mid);">% trazable</div>
+        <h3>Trazabilidad sanitaria</h3>
+        <p>Cada intervención, recorrido y hallazgo queda registrado con fecha, lugar y responsable. Auditable en cualquier momento.</p>
+      </div>
+
+      <div class="benefit-card" data-reveal>
+        <div class="benefit-icon">🛡️</div>
+        <div class="benefit-metric" data-counter="30">0</div>
+        <div style="font-size:0.85rem;color:var(--gray-mid);">% menos pérdidas</div>
+        <h3>Reducción de pérdidas</h3>
+        <p>La detección temprana y la contención oportuna de focos protege la producción antes de que el daño sea crítico.</p>
+      </div>
+
+      <div class="benefit-card" data-reveal>
+        <div class="benefit-icon">🔭</div>
+        <div class="benefit-metric">360°</div>
+        <h3>Visibilidad del campo</h3>
+        <p>El mapa integra producción, sanidad, monitoreo y clima en una sola vista. La gerencia ve el campo completo, no reportes parciales.</p>
+      </div>
+
+      <div class="benefit-card" data-reveal>
+        <div class="benefit-icon">🤝</div>
+        <div class="benefit-metric">+</div>
+        <h3>Diferencial de Sioma</h3>
+        <p>Sioma integra la plataforma de captura, el análisis espacial y la IA en un solo ecosistema operativo. De la boota al mapa, en tiempo real.</p>
+      </div>
+
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem;">
+      <div class="benefits-image">
+        <img src="Imagenes_recurso/Mapa_producvidad_lote_Palma_tonrff.png" alt="Productividad palma por lote" data-lightbox />
+      </div>
+      <div class="benefits-image">
+        <img src="Imagenes_recurso/Sanidad_Palma_Planta_paneo.png" alt="Vista panorámica sanidad palma" data-lightbox />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     10. RECOMENDACIONES
+══════════════════════════════════════════════ -->
+<section id="recommendations">
+  <div class="container">
+    <div class="rec-layout">
+      <div>
+        <p class="section-label">Hoja de ruta</p>
+        <h2 class="section-title">Recomendaciones de implementación</h2>
+        <p class="section-desc">Para que GIS funcione en campo, no basta con tener software. Hay que construir los cimientos correctos desde el inicio.</p>
+        <ul class="rec-list">
+
+          <li class="rec-item" data-reveal>
+            <div class="rec-check">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h4>Estandarizar la captura geográfica</h4>
+              <p>Definir formularios, categorías y protocolos únicos para que todos los datos sean comparables y combinables en el GIS.</p>
+            </div>
+          </li>
+
+          <li class="rec-item" data-reveal>
+            <div class="rec-check">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h4>Definir la taxonomía sanitaria</h4>
+              <p>Catálogo único de plagas, enfermedades, síntomas y severidades. Sin taxonomía, el mapa no es analizable.</p>
+            </div>
+          </li>
+
+          <li class="rec-item" data-reveal>
+            <div class="rec-check">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h4>Crear capas base confiables</h4>
+              <p>Lotes, caminos y puntos de monitoreo deben estar digitalizados, validados y actualizados antes de comenzar a operar.</p>
+            </div>
+          </li>
+
+          <li class="rec-item" data-reveal>
+            <div class="rec-check">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h4>Automatizar cargas y validaciones</h4>
+              <p>El dato de campo debe fluir al GIS de forma automática, con validaciones en tiempo real que detecten errores antes de que lleguen al análisis.</p>
+            </div>
+          </li>
+
+          <li class="rec-item" data-reveal>
+            <div class="rec-check">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h4>Integrar tableros con mapas</h4>
+              <p>El tablero de gestión debe incluir vistas geográficas. Los KPIs sin mapa pierden el contexto espacial que les da sentido operativo.</p>
+            </div>
+          </li>
+
+          <li class="rec-item" data-reveal>
+            <div class="rec-check">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h4>Priorizar alertas accionables</h4>
+              <p>No todas las alertas son iguales. Diseñar un sistema de umbrales espaciales que solo alerte cuando la situación requiere decisión inmediata.</p>
+            </div>
+          </li>
+
+          <li class="rec-item" data-reveal>
+            <div class="rec-check">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <h4>Conectar IA al flujo GIS</h4>
+              <p>Implementar servidores MCP sobre QGIS o ArcGIS para que el equipo pueda hacer consultas en lenguaje natural sobre sus datos espaciales.</p>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="rec-right">
+        <div class="rec-callout">
+          <h3>El punto de partida más importante</h3>
+          <p>No se necesita el sistema perfecto para empezar. Se necesita el dato correcto, en el lugar correcto, de forma consistente. La analítica espacial se construye sobre esa disciplina.</p>
+        </div>
+        <div style="background:var(--white);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow);">
+          <h3 style="font-family:var(--font-main);font-size:1.1rem;font-weight:700;margin-bottom:1rem;color:var(--gray-dark);">Sioma puede acompañar cada etapa</h3>
+          <p style="font-size:0.85rem;color:var(--gray-mid);line-height:1.75;">Desde la estandarización de la captura de campo hasta la implementación de paneles con mapas en tiempo real e integración con modelos de IA. Sioma es la plataforma que conecta la bota con el mapa, y el mapa con la decisión.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     11. CIERRE
+══════════════════════════════════════════════ -->
+<section id="closing">
+  <div class="hero-grid-bg"></div>
+  <div class="closing-content">
+    <div class="hero-logo closing-content">
+      <img src="Logos_Sioma/Logo_rojo.png" alt="Sioma" style="height:52px;filter:brightness(0) invert(1);opacity:0.9;" />
+    </div>
+    <h2 class="closing-title">
+      GIS no es solo mapas.<br>
+      Es un sistema para<br><em>decidir mejor</em>.
+    </h2>
+    <p class="closing-desc">
+      En sanidad agrícola, los problemas tienen ubicación, patrones y comportamiento espacial.<br>
+      GIS los hace visibles. La IA los hace accesibles. Sioma los convierte en acción.<br><br>
+      <strong style="color:rgba(255,255,255,0.85);">Sioma puede convertir sus datos geográficos en decisiones sanitarias más rápidas, más precisas y más rentables.</strong>
+    </p>
+    <div class="closing-actions">
+      <a href="#hero" class="btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+        Volver al inicio
+      </a>
+      <a href="#use-cases" class="btn-secondary">Ver casos de uso</a>
+    </div>
+    <div class="closing-contact">
+      <p>www.sioma.store &nbsp;·&nbsp; <a href="mailto:comunicaciones@sioma.app">comunicaciones@sioma.app</a> &nbsp;·&nbsp; @sioma</p>
+      <p style="margin-top:0.5rem;">Calle 97A 107-95 · Apartadó, Antioquia, Colombia</p>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lightbox-close" aria-label="Cerrar">✕</button>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
